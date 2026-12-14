@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Icon } from '@/components/ui/Icon';
 import { useFocusTrap } from '@/components/ui/useFocusTrap';
@@ -88,10 +89,14 @@ export function Lightbox({ photos, index, onChange, labels, dir }: { photos: Lig
     };
   }, [open, go, dir]);
 
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const photo = index !== null ? photos[index] : null;
   const btn = 'grid size-12 place-items-center border border-white/25 text-ivory transition hover:border-gold-500 hover:text-gold-400';
 
-  return (
+  if (!mounted) return null;
+  // Rendu dans <body> : la visionneuse passe au-dessus de l'en-tête quel que soit le contexte d'empilement.
+  return createPortal(
     <AnimatePresence>
       {photo && (
         <motion.div
@@ -155,6 +160,7 @@ export function Lightbox({ photos, index, onChange, labels, dir }: { photos: Lig
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }
