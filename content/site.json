@@ -1,0 +1,26 @@
+{
+  "sourceSite": "https://presidence.td/",
+  "siteUrl": "https://presidence.td",
+  "logo": null,
+  "hero": null,
+  "contact": {
+    "address": { "fr": "Présidence de la République, N'Djamena, République du Tchad", "ar": "رئاسة الجمهورية، أنجمينا، جمهورية تشاد" },
+    "phone": null,
+    "email": null,
+    "postalBox": null
+  },
+  "socials": [
+    { "network": "facebook", "label": "Facebook", "url": null },
+    { "network": "x", "label": "X", "url": null },
+    { "network": "youtube", "label": "YouTube", "url": null },
+    { "network": "instagram", "label": "Instagram", "url": null }
+  ],
+  "institutions": [
+    { "fr": "Primature", "ar": "الوزارة الأولى", "url": null },
+    { "fr": "Assemblée nationale", "ar": "الجمعية الوطنية", "url": null },
+    { "fr": "Sénat", "ar": "مجلس الشيوخ", "url": null },
+    { "fr": "Conseil constitutionnel", "ar": "المجلس الدستوري", "url": null },
+    { "fr": "Cour suprême", "ar": "المحكمة العليا", "url": null }
+  ],
+  "officialFigures": []
+}

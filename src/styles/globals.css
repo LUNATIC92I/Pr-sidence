@@ -1,0 +1,285 @@
+/* =====================================================================
+   Présidence de la République du Tchad — Système de design
+   Bleu présidentiel dominant · or en filet · couleurs nationales en signature
+   ===================================================================== */
+@import 'tailwindcss';
+
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-700.css';
+@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource-variable/manrope/index.css';
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource/amiri/arabic-400.css';
+@import '@fontsource/amiri/arabic-700.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+
+@theme {
+  --color-navy-950: #071d36; /* Bleu présidentiel profond */
+  --color-navy-900: #0b2745;
+  --color-navy-800: #123a60; /* Bleu institutionnel */
+  --color-navy-700: #1d4b78;
+  --color-navy-100: #dce8f2; /* Bleu clair */
+  --color-navy-50: #eef4f9;
+  --color-gold-400: #d6bb7e;
+  --color-gold-500: #c5a45d; /* Or élégant */
+  --color-gold-700: #86682b; /* Or lisible sur fond clair (AA) */
+  --color-ivory: #f8f7f3; /* Blanc ivoire */
+  --color-paper: #fffefb;
+  --color-ink: #0d1a2b;
+  --color-muted: #4b5869;
+  --color-line: #ddd8cb;
+  --color-td-blue: #123a60;
+  --color-td-red: #c8102e;
+  --color-td-yellow: #fecb00;
+  --color-td-green: #00843d;
+
+  --font-display: 'Cormorant Garamond', 'Amiri', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-ui: 'Manrope Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+
+  --ease-state: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-3xl: 1920px;
+}
+
+:root {
+  color-scheme: light;
+  --header-h: 5rem;
+}
+
+[dir='rtl'] {
+  --font-display: 'Amiri', 'Cormorant Garamond', serif;
+  --font-sans: 'IBM Plex Sans Arabic', 'Inter Variable', system-ui, sans-serif;
+  --font-ui: 'IBM Plex Sans Arabic', 'Manrope Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  [dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3, [dir='rtl'] h4 { letter-spacing: 0; font-weight: 700; line-height: 1.35; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-gold-500); color: var(--color-navy-950); }
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+  .on-light :focus-visible, main :focus-visible { outline-color: var(--color-navy-800); }
+  main .on-dark :focus-visible { outline-color: var(--color-gold-500); }
+  img { max-width: 100%; height: auto; }
+}
+
+@layer components {
+  /* Conteneur éditorial */
+  .shell { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+
+  /* Surtitre : petites capitales espacées, précédé d'un filet d'or */
+  .kicker {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-gold-700);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .kicker::before { content: ''; width: 2rem; height: 1px; background: currentColor; }
+  [dir='rtl'] .kicker { letter-spacing: 0; font-size: 0.875rem; }
+  .on-dark .kicker, .kicker-light { color: var(--color-gold-500); }
+
+  .display-xl { font-size: clamp(2.75rem, 6.4vw, 6.25rem); line-height: 0.98; }
+  .display-lg { font-size: clamp(2.25rem, 4.4vw, 4rem); line-height: 1.04; }
+  .display-md { font-size: clamp(1.75rem, 2.8vw, 2.6rem); line-height: 1.1; }
+  [dir='rtl'] .display-xl, [dir='rtl'] .display-lg, [dir='rtl'] .display-md { line-height: 1.3; }
+
+  .lead { font-size: clamp(1.05rem, 1.35vw, 1.25rem); line-height: 1.65; color: var(--color-muted); }
+  .on-dark .lead { color: color-mix(in oklab, var(--color-ivory) 78%, transparent); }
+
+  .ui { font-family: var(--font-ui); }
+  .meta { font-family: var(--font-ui); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--color-muted); }
+
+  /* Filet d'or animé (séparateurs institutionnels) */
+  .hairline { height: 1px; background: linear-gradient(90deg, var(--color-gold-500), color-mix(in oklab, var(--color-gold-500) 20%, transparent)); }
+  [dir='rtl'] .hairline { background: linear-gradient(-90deg, var(--color-gold-500), color-mix(in oklab, var(--color-gold-500) 20%, transparent)); }
+
+  /* Signature nationale : bleu · or · rouge (drapeau) */
+  .tricolor { display: flex; height: 4px; }
+  .tricolor > span { flex: 1; }
+  .tricolor > span:nth-child(1) { background: var(--color-td-blue); }
+  .tricolor > span:nth-child(2) { background: var(--color-td-yellow); }
+  .tricolor > span:nth-child(3) { background: var(--color-td-red); }
+
+  /* Boutons */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.85rem 1.6rem;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 0.35s var(--ease-state), color 0.35s var(--ease-state), border-color 0.35s var(--ease-state);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  [dir='rtl'] .btn { letter-spacing: 0; font-size: 0.95rem; }
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--color-gold-500);
+    transform: scaleX(0);
+    transform-origin: var(--origin, left);
+    transition: transform 0.45s var(--ease-state);
+  }
+  [dir='rtl'] .btn::after { --origin: right; }
+  .btn:hover::after, .btn:focus-visible::after { transform: scaleX(1); }
+  .btn .btn-arrow { transition: transform 0.35s var(--ease-state); }
+  .btn:hover .btn-arrow { transform: translateX(4px); }
+  [dir='rtl'] .btn .btn-arrow { transform: scaleX(-1); }
+  [dir='rtl'] .btn:hover .btn-arrow { transform: scaleX(-1) translateX(4px); }
+  .btn-primary { background: var(--color-navy-950); color: var(--color-ivory); }
+  .btn-primary:hover { background: var(--color-navy-800); }
+  .btn-gold { background: var(--color-gold-500); color: var(--color-navy-950); }
+  .btn-gold::after { background: var(--color-navy-950); }
+  .btn-gold:hover { background: var(--color-gold-400); }
+  .btn-outline-light { border: 1px solid color-mix(in oklab, var(--color-ivory) 45%, transparent); color: var(--color-ivory); }
+  .btn-outline-light:hover { border-color: var(--color-gold-500); color: var(--color-gold-400); }
+  .btn-outline { border: 1px solid var(--color-navy-950); color: var(--color-navy-950); }
+  .btn-outline:hover { background: var(--color-navy-950); color: var(--color-ivory); }
+
+  /* Lien souligné progressif */
+  .link-reveal {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.45s var(--ease-state);
+  }
+  [dir='rtl'] .link-reveal { background-position: 100% 100%; }
+  .link-reveal:hover, .link-reveal:focus-visible, .group:hover .link-reveal { background-size: 100% 1px; }
+
+  /* Image : zoom lent au survol */
+  .zoom-media { overflow: hidden; }
+  .zoom-media img { transition: transform 1.2s var(--ease-state), filter 0.6s var(--ease-state); }
+  .group:hover .zoom-media img { transform: scale(1.045); }
+
+  /* Texte officiel (articles, discours, communiqués) */
+  .official-text { font-size: 1.125rem; line-height: 1.8; color: #1b2738; }
+  .official-text > * + * { margin-top: 1.25em; }
+  .official-text h2 { font-size: 2rem; line-height: 1.2; margin-top: 2em; color: var(--color-navy-950); }
+  .official-text h3 { font-size: 1.5rem; margin-top: 1.75em; color: var(--color-navy-950); }
+  .official-text a { color: var(--color-navy-800); text-decoration: underline; text-decoration-color: var(--color-gold-500); text-underline-offset: 3px; }
+  .official-text blockquote {
+    border-inline-start: 2px solid var(--color-gold-500);
+    padding-inline-start: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1.4;
+    color: var(--color-navy-950);
+  }
+  .official-text ul { list-style: none; padding: 0; }
+  .official-text ul li { position: relative; padding-inline-start: 1.5rem; }
+  .official-text ul li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.8em; width: 0.6rem; height: 1px; background: var(--color-gold-700); }
+  .official-text ol { padding-inline-start: 1.5rem; list-style: decimal; }
+  .official-text strong { color: var(--color-navy-950); font-weight: 650; }
+  .official-text > p:first-child::first-letter {
+    font-family: var(--font-display);
+    float: inline-start;
+    font-size: 3.6em;
+    line-height: 0.8;
+    margin-top: 0.1em;
+    padding-inline-end: 0.1em;
+    color: var(--color-navy-950);
+  }
+  [dir='rtl'] .official-text > p:first-child::first-letter { float: none; font-size: inherit; padding: 0; }
+
+  /* Grille de fond : filets verticaux discrets (évoque une colonnade) */
+  .colonnade {
+    background-image: repeating-linear-gradient(90deg, color-mix(in oklab, var(--color-gold-500) 10%, transparent) 0 1px, transparent 1px calc(100% / 12));
+  }
+
+  /* Emplacement réservé à un contenu officiel non encore intégré */
+  .slot {
+    position: relative;
+    background:
+      repeating-linear-gradient(135deg, color-mix(in oklab, var(--color-gold-500) 14%, transparent) 0 1px, transparent 1px 14px),
+      var(--color-navy-900);
+    color: var(--color-ivory);
+  }
+  .slot-light {
+    background:
+      repeating-linear-gradient(135deg, color-mix(in oklab, var(--color-gold-700) 16%, transparent) 0 1px, transparent 1px 14px),
+      var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  /* Numérotation des sections */
+  .section-index { font-family: var(--font-display); font-style: italic; font-weight: 500; color: var(--color-gold-700); }
+  .on-dark .section-index { color: var(--color-gold-500); }
+}
+
+@layer utilities {
+  .text-shadow-soft { text-shadow: 0 1px 24px rgb(7 29 54 / 0.35); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@keyframes scrollcue { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(200%); } }
+
+/* Chargement : filet d'or progressif en haut de page pendant les navigations */
+.route-progress { position: fixed; inset-inline: 0; top: 0; height: 2px; z-index: 100; transform-origin: left; background: var(--color-gold-500); }
+[dir='rtl'] .route-progress { transform-origin: right; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Transitions de page natives (navigateurs compatibles) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; animation-timing-function: var(--ease-state); }
+
+@media print {
+  header[data-site-header], footer[data-site-footer], .no-print { display: none !important; }
+  body { background: #fff; }
+  .official-text { font-size: 12pt; }
+}
+
+@keyframes loadbar { 0% { transform: scaleX(0); opacity: 1; } 70% { transform: scaleX(0.85); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: page-in 0.6s var(--ease-state) both; }

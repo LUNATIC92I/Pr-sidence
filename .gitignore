@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.env
+/var/
+/test-results/
+/playwright-report/
+.DS_Store
+
+# Jeux de test générés (jamais publiés)
+/tests/.fixtures-content/
+/public/media/_fixtures/

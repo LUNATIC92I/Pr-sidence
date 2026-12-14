@@ -1,0 +1,30 @@
+{
+  "name": "Mahamat Idriss Déby Itno",
+  "name_ar": "محمد إدريس ديبي إتنو",
+  "portrait": null,
+  "secondaryPortrait": null,
+  "intro": { "fr": null, "ar": null },
+  "biography": { "fr": null, "ar": null },
+  "milestones": [
+    { "date": "2021-04-20", "fr": "Prend la tête du Conseil militaire de transition.", "ar": "يتولى رئاسة المجلس العسكري الانتقالي.", "verified": false },
+    { "date": "2024-05-06", "fr": "Élu Président de la République à l'issue de l'élection présidentielle.", "ar": "يُنتخب رئيسًا للجمهورية إثر الانتخابات الرئاسية.", "verified": false },
+    { "date": "2024-05-23", "fr": "Investi dans ses fonctions de Président de la République.", "ar": "يؤدي اليمين الدستورية رئيسًا للجمهورية.", "verified": false }
+  ],
+  "responsibilities": {
+    "verified": false,
+    "fr": [
+      "Chef de l'État, il incarne l'unité nationale.",
+      "Il veille au respect de la Constitution et assure le fonctionnement régulier des pouvoirs publics.",
+      "Il est le garant de l'indépendance nationale, de l'intégrité territoriale et du respect des traités et accords internationaux.",
+      "Il préside le Conseil des ministres.",
+      "Il est le Chef suprême des Armées."
+    ],
+    "ar": [
+      "رئيس الدولة، يجسّد الوحدة الوطنية.",
+      "يسهر على احترام الدستور ويضمن السير المنتظم للسلطات العامة.",
+      "يضمن الاستقلال الوطني والوحدة الترابية واحترام المعاهدات والاتفاقيات الدولية.",
+      "يترأس مجلس الوزراء.",
+      "القائد الأعلى للقوات المسلحة."
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "presidence-tchad",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portail officiel de la Présidence de la République du Tchad",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "content:check": "node scripts/check-content.mjs",
+    "content:import": "node scripts/import-wordpress.mjs",
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "start:fixtures": "CONTENT_DIR=tests/.fixtures-content next start -p 3001"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/amiri": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "framer-motion": "^12.43.0",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "turndown": "^7.2.5",
+    "typescript": "^5.9.3"
+  }
+}
